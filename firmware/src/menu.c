@@ -5,7 +5,7 @@
  Date    : 2024
  Role    : Fonctions de gestion des menus de l'interface utilisateur
 --------------------------------------------------------
-*/
+ */
 // Inclusion du header LCD
 #include "LCD.h" // Fonctions d'affichage LCD
 // Inclusion du header gestion boutons
@@ -46,14 +46,14 @@ void Menu_Display(void) {
     lcd_put_string("                    "); // Efface la deuxieme ligne
 
     switch (currentMenu) {
-        /** @brief Ecran d'accueil */
+            /** @brief Ecran d'accueil */
         case MENU_WELCOME:
             lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
             lcd_put_string("Capteur RPM"); // Affiche le titre
             lcd_set_cursor(1, 2); // Place le curseur sur la deuxieme ligne
             lcd_put_string("ETML-ES  LMS"); // Affiche le sous-titre
             break;
-        /** @brief Ecran batterie et gestion profils */
+            /** @brief Ecran batterie et gestion profils */
         case MENU_BATTERIE:
             if (curseurBatterie == 0) {
                 lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
@@ -67,7 +67,7 @@ void Menu_Display(void) {
                 lcd_put_string(">Gestion profils"); // Affiche la gestion de profils selectionnee
             }
             break;
-        /** @brief Ecran parametres */
+            /** @brief Ecran parametres */
         case MENU_PARAMETRE:
             if (curseurParametre == 0) {
                 lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
@@ -81,42 +81,52 @@ void Menu_Display(void) {
                 lcd_put_string(">Eteindre"); // Affiche l'option eteindre selectionnee
             }
             break;
-        /** @brief Choix du profil utilisateur */
+            /** @brief Choix du profil utilisateur */
         case MENU_CHOIX_PROFIL:
             lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
             lcd_put_string("Choisir Profil"); // Affiche le titre
             lcd_set_cursor(1, 2); // Place le curseur sur la deuxieme ligne
             switch (profilIndex) {
-                /** @brief Profil 1 selectionne */
-                case 0: lcd_put_string(">1 2 3 4 Nouveau"); break; // Affiche la selection sur le profil 1
-                /** @brief Profil 2 selectionne */
-                case 1: lcd_put_string(" 1>2 3 4 Nouveau"); break; // Affiche la selection sur le profil 2
-                /** @brief Profil 3 selectionne */
-                case 2: lcd_put_string(" 1 2>3 4 Nouveau"); break; // Affiche la selection sur le profil 3
-                /** @brief Profil 4 selectionne */
-                case 3: lcd_put_string(" 1 2 3>4 Nouveau"); break; // Affiche la selection sur le profil 4
-                /** @brief Nouveau profil selectionne */
-                case 4: lcd_put_string(" 1 2 3 4>Nouveau"); break; // Affiche la selection sur nouveau profil
+                    /** @brief Profil 1 selectionne */
+                case 0: lcd_put_string(">1 2 3 4 Nouveau");
+                    break; // Affiche la selection sur le profil 1
+                    /** @brief Profil 2 selectionne */
+                case 1: lcd_put_string(" 1>2 3 4 Nouveau");
+                    break; // Affiche la selection sur le profil 2
+                    /** @brief Profil 3 selectionne */
+                case 2: lcd_put_string(" 1 2>3 4 Nouveau");
+                    break; // Affiche la selection sur le profil 3
+                    /** @brief Profil 4 selectionne */
+                case 3: lcd_put_string(" 1 2 3>4 Nouveau");
+                    break; // Affiche la selection sur le profil 4
+                    /** @brief Nouveau profil selectionne */
+                case 4: lcd_put_string(" 1 2 3 4>Nouveau");
+                    break; // Affiche la selection sur nouveau profil
             }
             break;
-        /** @brief Ecran de sauvegarde de profil */
+            /** @brief Ecran de sauvegarde de profil */
         case MENU_SAUVEGARDE:
             lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
             lcd_put_string("Sauvegarder sous"); // Affiche le titre
             lcd_set_cursor(1, 2); // Place le curseur sur la deuxieme ligne
             switch (saveIndex) {
-                /** @brief Sauvegarde dans P1 */
-                case 0: lcd_put_string(">1 2 3 4"); break; // Affiche la selection sur P1
-                /** @brief Sauvegarde dans P2 */
-                case 1: lcd_put_string(" 1>2 3 4"); break; // Affiche la selection sur P2
-                /** @brief Sauvegarde dans P3 */
-                case 2: lcd_put_string(" 1 2>3 4"); break; // Affiche la selection sur P3
-                /** @brief Sauvegarde dans P4 */
-                case 3: lcd_put_string(" 1 2 3>4"); break; // Affiche la selection sur P4
+                    /** @brief Sauvegarde dans P1 */
+                case 0: lcd_put_string(">1 2 3 4");
+                    break; // Affiche la selection sur P1
+                    /** @brief Sauvegarde dans P2 */
+                case 1: lcd_put_string(" 1>2 3 4");
+                    break; // Affiche la selection sur P2
+                    /** @brief Sauvegarde dans P3 */
+                case 2: lcd_put_string(" 1 2>3 4");
+                    break; // Affiche la selection sur P3
+                    /** @brief Sauvegarde dans P4 */
+                case 3: lcd_put_string(" 1 2 3>4");
+                    break; // Affiche la selection sur P4
             }
             break;
-        /** @brief Configuration du nombre de pales */
-        case MENU_CONF_NB_pale: {
+            /** @brief Configuration du nombre de pales */
+        case MENU_CONF_NB_pale:
+        {
             char buf[21]; // Buffer pour l'affichage
             lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
             lcd_put_string("Nbr pales :"); // Affiche le texte
@@ -125,8 +135,9 @@ void Menu_Display(void) {
             lcd_put_string(buf); // Affiche la valeur
             break;
         }
-        /** @brief Configuration du nombre de cylindres */
-        case MENU_CONF_NB_CYLINDRE: {
+            /** @brief Configuration du nombre de cylindres */
+        case MENU_CONF_NB_CYLINDRE:
+        {
             char buf[21]; // Buffer pour l'affichage
             lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
             lcd_put_string("Nbr Cylindres:"); // Affiche le texte
@@ -135,8 +146,9 @@ void Menu_Display(void) {
             lcd_put_string(buf); // Affiche la valeur
             break;
         }
-        /** @brief Ecran de mesure visuelle */
-        case MENU_MESURE_VISUEL: {
+            /** @brief Ecran de mesure visuelle */
+        case MENU_MESURE_VISUEL:
+        {
             char buf[21]; // Buffer pour l'affichage
             uint8_t profilNum; // Numero du profil
             Profil *p; // Pointeur sur le profil
@@ -154,20 +166,47 @@ void Menu_Display(void) {
             lcd_put_string(buf); // Affiche la ligne profil
             break;
         }
-        /** @brief Ecran de mesure audio */
+            /** @brief Ecran de mesure audio */
         case MENU_MESURE_AUDIO:
-            lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
-            lcd_put_string("Mesure Audio"); // Affiche le texte
-            lcd_set_cursor(1, 2); // Place le curseur sur la deuxieme ligne
-            lcd_put_string("xxxx RPM / Cyl."); // Affiche la ligne info
+        {
+            char buf[21];
+            uint8_t profilNum;
+            Profil *p;
+            profilNum = appData.selectedProfil + 1;
+            p = Profils_Get(appData.selectedProfil);
+            lcd_set_cursor(1, 1);
+            sprintf(buf, "Audio  : %5u RPM", (uint16_t) appData.rpm); // même variable que visuel
+            lcd_put_string(buf);
+            lcd_set_cursor(1, 2);
+            if (p != 0 && p->validFlag == PROFIL_VALID_FLAG) {
+                sprintf(buf, "Profil%d : %dH  %dC", profilNum, p->nbBlades, p->nbCylindres);
+            } else {
+                sprintf(buf, "Profil%d : --   --", profilNum);
+            }
+            lcd_put_string(buf);
             break;
-        /** @brief Ecran de mesure vibration */
+        }
+
+            /** @brief Ecran de mesure vibration */
         case MENU_MESURE_VIBRATION:
-            lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
-            lcd_put_string("Mesure Vibration"); // Affiche le texte
-            lcd_set_cursor(1, 2); // Place le curseur sur la deuxieme ligne
-            lcd_put_string("xxxx RPM / Cyl."); // Affiche la ligne info
+        {
+            char buf[21];
+            uint8_t profilNum;
+            Profil *p;
+            profilNum = appData.selectedProfil + 1;
+            p = Profils_Get(appData.selectedProfil);
+            lcd_set_cursor(1, 1);
+            sprintf(buf, "Vibration : %3u RPM", (uint16_t) appData.rpm); // même variable que visuel
+            lcd_put_string(buf);
+            lcd_set_cursor(1, 2);
+            if (p != 0 && p->validFlag == PROFIL_VALID_FLAG) {
+                sprintf(buf, "Profil%d : %dH  %dC", profilNum, p->nbBlades, p->nbCylindres);
+            } else {
+                sprintf(buf, "Profil%d : --   --", profilNum);
+            }
+            lcd_put_string(buf);
             break;
+        }
     }
 }
 
@@ -196,12 +235,12 @@ void Menu_Task(void) {
     static int16_t accZ = 0; // Acceleration Z
     static uint8_t accID = 0; // ID du capteur
     switch (currentMenu) {
-        /** @brief Logique d'entree : passage a la selection de profil */
+            /** @brief Logique d'entree : passage a la selection de profil */
         case MENU_WELCOME:
             RefreshNeeded = true; // Demande un rafraichissement
             currentMenu = MENU_CHOIX_PROFIL; // Passe au menu choix profil
             break;
-        /** @brief Gestion du menu batterie et navigation profils */
+            /** @brief Gestion du menu batterie et navigation profils */
         case MENU_BATTERIE:
             if (btn & GESTBTN_SELECT) {
                 curseurBatterie ^= 1; // Change la selection
@@ -216,7 +255,7 @@ void Menu_Task(void) {
                 RefreshNeeded = true; // Rafraichit l'affichage
             }
             break;
-        /** @brief Gestion du menu parametres */
+            /** @brief Gestion du menu parametres */
         case MENU_PARAMETRE:
             if (btn & GESTBTN_SELECT) {
                 if (curseurParametre == 0) {
@@ -236,7 +275,7 @@ void Menu_Task(void) {
                 RefreshNeeded = true; // Rafraichit l'affichage
             }
             break;
-        /** @brief Logique de selection ou creation de profil */
+            /** @brief Logique de selection ou creation de profil */
         case MENU_CHOIX_PROFIL:
             if (btn & GESTBTN_SELECT) {
                 profilIndex = (profilIndex + 1) % 5; // Incremente l'index de profil
@@ -270,16 +309,16 @@ void Menu_Task(void) {
                 RefreshNeeded = true; // Rafraichit l'affichage
             }
             break;
-        /** @brief Logique de sauvegarde de profil */
+            /** @brief Logique de sauvegarde de profil */
         case MENU_SAUVEGARDE:
             lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
             lcd_put_string("Sauver dans P1-4"); // Affiche le titre
             lcd_set_cursor(1, 2); // Place le curseur sur la deuxieme ligne
-            {
-                char buf[21]; // Buffer pour l'affichage
-                sprintf(buf, ">P%d  (%dH %dC)", saveIndex + 1, appData.nbBlades, appData.nbCylindres); // Prepare la chaine
-                lcd_put_string(buf); // Affiche la ligne
-            }
+        {
+            char buf[21]; // Buffer pour l'affichage
+            sprintf(buf, ">P%d  (%dH %dC)", saveIndex + 1, appData.nbBlades, appData.nbCylindres); // Prepare la chaine
+            lcd_put_string(buf); // Affiche la ligne
+        }
             if (btn & GESTBTN_SELECT) {
                 saveIndex = (saveIndex + 1) % NB_PROFILS; // Incremente l'index de sauvegarde
                 RefreshNeeded = true; // Rafraichit l'affichage
@@ -290,7 +329,7 @@ void Menu_Task(void) {
                 RefreshNeeded = true; // Rafraichit l'affichage
             }
             break;
-        /** @brief Reglage du nombre de pales */
+            /** @brief Reglage du nombre de pales */
         case MENU_CONF_NB_pale:
             if (btn & GESTBTN_SELECT) { /* bouton SELECT      */
                 appData.nbBlades = (appData.nbBlades % 4) + 1; /* 1->2->3->4->1   */
@@ -300,7 +339,7 @@ void Menu_Task(void) {
                 RefreshNeeded = true;
             }
             break;
-        /** @brief Reglage du nombre de cylindres */
+            /** @brief Reglage du nombre de cylindres */
         case MENU_CONF_NB_CYLINDRE:
             if (btn & GESTBTN_SELECT) {
                 if (++appData.nbCylindres > 7)
@@ -312,7 +351,7 @@ void Menu_Task(void) {
                 RefreshNeeded = 1; // Rafraichit l'affichage
             }
             break;
-        /** @brief Mesure visuelle du RPM */
+            /** @brief Mesure visuelle du RPM */
         case MENU_MESURE_VISUEL:
             if (!captureStarted) {
                 captureStarted = true; // Demarre la capture
@@ -356,14 +395,14 @@ void Menu_Task(void) {
                 RefreshNeeded = true; // Rafraichit l'affichage
             }
             break;
-        /** @brief Mesure audio du RPM */
+            /** @brief Mesure audio du RPM */
         case MENU_MESURE_AUDIO:
             if (btn & GESTBTN_SELECT) {
                 currentMenu = MENU_MESURE_VIBRATION; // Passe a la mesure vibration
                 RefreshNeeded = true; // Rafraichit l'affichage
             }
             break;
-        /** @brief Mesure vibration du RPM */
+            /** @brief Mesure vibration du RPM */
         case MENU_MESURE_VIBRATION:
             if (accInitDone == 0) {
                 SPI_ConfigureAcc(); // Configure l'accelerometre

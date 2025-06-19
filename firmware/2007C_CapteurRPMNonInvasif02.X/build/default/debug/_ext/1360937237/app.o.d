@@ -234,7 +234,7 @@ build/default/debug/_ext/1360937237/app.o: ../src/app.c ../src/app.h \
  ../../../../framework/system/ports/sys_ports.h \
  ../../../../framework/system/ports/sys_ports_definitions.h ../src/app.h \
  ../src/LCD.h ../src/GestBtn.h ../src/PotControl.h ../src/menu.h \
- ../src/ProfilStorage.h
+ ../src/ProfilStorage.h ../src/kissfft-131.1.0\kiss_fft.h
 
 ../src/app.h:
 
@@ -717,3 +717,5 @@ build/default/debug/_ext/1360937237/app.o: ../src/app.c ../src/app.h \
 ../src/menu.h:
 
 ../src/ProfilStorage.h:
+
+../src/kissfft-131.1.0\kiss_fft.h:

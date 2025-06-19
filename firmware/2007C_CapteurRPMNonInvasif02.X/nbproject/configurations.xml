@@ -46,6 +46,7 @@
         <itemPath>../src/menu.h</itemPath>
         <itemPath>../src/ProfilStorage.h</itemPath>
         <itemPath>../src/LIS2HH12.h</itemPath>
+        <itemPath>../src/kissfft-131.1.0/kiss_fft.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f1" displayName="framework" projectFiles="true">
         <logicalFolder name="f1" displayName="driver" projectFiles="true">
@@ -193,6 +194,7 @@
         <itemPath>../src/menu.c</itemPath>
         <itemPath>../src/ProfilStorage.c</itemPath>
         <itemPath>../src/LIS2HH12.c</itemPath>
+        <itemPath>../src/kissfft-131.1.0/kiss_fft.c</itemPath>
       </logicalFolder>
       <logicalFolder name="f1" displayName="framework" projectFiles="true">
         <logicalFolder name="f1" displayName="system" projectFiles="true">

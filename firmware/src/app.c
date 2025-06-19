@@ -59,6 +59,7 @@ SUBSTITUTE GOODS, TECHNOLOGY, SERVICES, OR ANY CLAIMS BY THIRD PARTIES
 #include "menu.h"          // Inclusion du module de gestion des menus
 #include "ProfilStorage.h" // Inclusion du module de stockage des profils
 #include "system_config.h" // Inclusion de la configuration systeme
+#include "kissfft-131.1.0\kiss_fft.h"
 
 // *****************************************************************************
 // *****************************************************************************
