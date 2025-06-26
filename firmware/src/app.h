@@ -58,7 +58,8 @@ SUBSTITUTE GOODS, TECHNOLOGY, SERVICES, OR ANY CLAIMS BY THIRD PARTIES
 #include <stdlib.h> // Inclusion des fonctions utilitaires generales
 #include "system_config.h" // Inclusion de la configuration systeme
 #include "system_definitions.h" // Inclusion des definitions systeme
-
+#define FFT_N        128u     /* taille FFT                    */
+#define F_SAMPLING   1000u    /* fréquence d?échantillonnage   */
 // DOM-IGNORE-BEGIN
 #ifdef __cplusplus  // Provide C++ Compatibility
 
@@ -113,7 +114,7 @@ extern "C" {
             Les chaines et buffers de l'application sont definis en dehors de cette structure.
      */
 
-
+#define ACC_BUF_LEN 64
     typedef struct {
         uint8_t state; // etat courant de l'application
         uint8_t currentMenu; // Menu courant selectionne
@@ -126,6 +127,11 @@ extern "C" {
         uint8_t nbCylindres; // Nombre de cylindres
         bool refreshNeeded; // Indique si un rafraichissement de l'affichage est necessaire
         uint8_t selectedProfil; // 0-3 : profil actif
+        volatile uint16_t accIdx;
+        volatile uint8_t bufReady;
+        int16_t accBufX[ACC_BUF_LEN];
+        int16_t accBufY[ACC_BUF_LEN];
+        int16_t accBufZ[ACC_BUF_LEN];
     } APP_DATA;
 
     extern APP_DATA appData; // Declaration de la variable globale des donnees de l'application

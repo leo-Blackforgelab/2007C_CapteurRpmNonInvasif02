@@ -159,7 +159,7 @@ void Menu_Display(void) {
             lcd_put_string(buf); // Affiche la valeur RPM
             lcd_set_cursor(1, 2); // Place le curseur sur la deuxieme ligne
             if (p != 0 && p->validFlag == PROFIL_VALID_FLAG) {
-                sprintf(buf, "Profil%d : %dH  %dC", profilNum, p->nbBlades, p->nbCylindres); // Affiche les infos du profil
+                sprintf(buf, "Profil%d : %dP  %dC", profilNum, p->nbBlades, p->nbCylindres); // Affiche les infos du profil
             } else {
                 sprintf(buf, "Profil%d : --   --", profilNum); // Affiche des tirets si profil non valide
             }
@@ -179,7 +179,7 @@ void Menu_Display(void) {
             lcd_put_string(buf);
             lcd_set_cursor(1, 2);
             if (p != 0 && p->validFlag == PROFIL_VALID_FLAG) {
-                sprintf(buf, "Profil%d : %dH  %dC", profilNum, p->nbBlades, p->nbCylindres);
+                sprintf(buf, "Profil%d : %dP  %dC", profilNum, p->nbBlades, p->nbCylindres);
             } else {
                 sprintf(buf, "Profil%d : --   --", profilNum);
             }
@@ -200,7 +200,7 @@ void Menu_Display(void) {
             lcd_put_string(buf);
             lcd_set_cursor(1, 2);
             if (p != 0 && p->validFlag == PROFIL_VALID_FLAG) {
-                sprintf(buf, "Profil%d : %dH  %dC", profilNum, p->nbBlades, p->nbCylindres);
+                sprintf(buf, "Profil%d : %dP  %dC", profilNum, p->nbBlades, p->nbCylindres);
             } else {
                 sprintf(buf, "Profil%d : --   --", profilNum);
             }

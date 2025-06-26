@@ -59,7 +59,9 @@ SUBSTITUTE GOODS, TECHNOLOGY, SERVICES, OR ANY CLAIMS BY THIRD PARTIES
 #include "menu.h"          // Inclusion du module de gestion des menus
 #include "ProfilStorage.h" // Inclusion du module de stockage des profils
 #include "system_config.h" // Inclusion de la configuration systeme
-#include "kissfft-131.1.0\kiss_fft.h"
+#include "kissfft-131.1.0\kiss_fftr.h"
+#include <math.h>
+#include "LIS2HH12.h"
 
 // *****************************************************************************
 // *****************************************************************************
@@ -140,6 +142,24 @@ void App_Timer1Callback() {
             }
         }
     }
+
+    if (appData.bufReady) return; // évite de sur-remplir
+
+    int16_t x, y, z;
+    LIS2HH12_ReadXYZ(&x, &y, &z); // lecture SPI 2 µs env. :contentReference[oaicite:0]{index=0}
+
+    uint16_t i = appData.accIdx;
+    appData.accBufX[i] = x;
+    appData.accBufY[i] = y;
+    appData.accBufZ[i] = z;
+    i++;
+
+    if (i >= ACC_BUF_LEN) { // buffer plein
+        i = 0;
+        appData.bufReady = 1;
+    }
+    appData.accIdx = i;
+
 }
 #define TIMER_FREQ_HZ 100000000UL // 100 MHz timer base (PBCLK3)
 #define PULSES_PER_REV 1          // Nombre de fronts par tour
@@ -198,6 +218,30 @@ void APP_UpdateState(APP_STATES Newstate) {
     appData.state = Newstate; // Met a jour l'etat de l'application avec le nouvel etat specifie
 }
 
+float GetMainFreq(const int16_t *x,
+                  const int16_t *y,
+                  const int16_t *z)
+{
+    unsigned k;
+    static kiss_fftr_cfg cfg = NULL;
+    static kiss_fft_cpx  out[FFT_N/2 + 1];
+    if (!cfg) cfg = kiss_fftr_alloc(FFT_N, 0, 0, 0);
+
+    kiss_fft_scalar in[FFT_N];
+    for (k = 0; k < FFT_N; k++)
+        in[k] = sqrtf((float)x[k]*x[k] +
+                      (float)y[k]*y[k] +
+                      (float)z[k]*z[k]);
+
+    kiss_fftr(cfg, in, out);
+
+    float mMax = 0.f;  uint16_t iMax = 1;
+    for (k = 1; k < FFT_N/2; k++) {
+        float mag = hypotf(out[k].r, out[k].i);
+        if (mag > mMax) { mMax = mag; iMax = k; }
+    }
+    return (float)iMax * (float)F_SAMPLING / (float)FFT_N;   /* Hz */
+}
 // *****************************************************************************
 // *****************************************************************************
 // Section: Application Initialization and State Machine Functions
@@ -255,13 +299,13 @@ void APP_Tasks(void) {
             BL_CONTROL_On(); // Allume le retroeclairage
             EN_LDO_On(); // Active le LDO
             IR_EN_Off(); // Desactive l'emetteur IR
-            
+
             Profils_LoadFromNVM(); // Charge les profils depuis la memoire non volatile
-            
+
             SPI_ConfigurePot(); // Configure le potentiometre via SPI
             lcd_init(); // Initialise l'ecran LCD
             GestBtn_Init(); // Initialise la gestion des boutons
-            
+
             lcd_set_cursor(1, 1); // Place le curseur sur la premiere ligne
             lcd_put_string("Capteur RPM"); // Affiche le texte sur la premiere ligne
             lcd_set_cursor(1, 2); // Place le curseur sur la deuxieme ligne
